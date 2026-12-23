@@ -1,42 +1,29 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@layer base {
-  [type='text'],
-  [type='email'],
-  [type='url'],
-  [type='password'],
-  [type='number'],
-  [type='date'],
-  [type='datetime-local'],
-  [type='month'],
-  [type='search'],
-  [type='tel'],
-  [type='time'],
-  [type='week'],
-  [multiple],
-  textarea,
-  select {
-    @apply block w-full rounded-md border-none bg-gray-100 focus:ring-0;
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-brand: #0f4c3a;
+  --color-brand-dark: #0a3528;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-500 focus:border-brand focus:outline-2 focus:outline-brand/30;
   }
 
-  td:last-child,
-  th:last-child {
-    @apply px-0;
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
   }
 
-  td:first-child,
-  th:first-child {
-    @apply pl-0;
+  .btn {
+    @apply cursor-pointer rounded-md px-4 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-default disabled:opacity-50;
   }
 
-  td,
-  th {
-    @apply p-1 md:p-1.5;
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
   }
 
-  body {
-    @apply font-Opensans;
+  .btn-outline {
+    @apply border border-slate-300 bg-white text-slate-800 hover:border-slate-500;
   }
 }
